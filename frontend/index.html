@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart System — إدارة المحل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <link rel="stylesheet" href="/static/css/theme.css" />
+</head>
+<body class="dark-theme">
+
+  <!-- شاشة التحميل -->
+  <div id="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo">⚡</div>
+      <h1>Smart System</h1>
+      <p>نظام إدارة محل الملابس</p>
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- التطبيق الرئيسي — مخفي حتى يتم التحقق -->
+  <div id="app" style="display:none">
+
+    <!-- شريط التنقل الجانبي -->
+    <nav id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Smart System</span>
+      </div>
+
+      <div class="sidebar-user" id="sidebar-user">
+        <!-- يُملأ من JS -->
+      </div>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">الرئيسية</span>
+        </li>
+        <li class="nav-item" data-page="pos">
+          <span class="nav-icon">🛒</span>
+          <span class="nav-label">نقطة البيع</span>
+        </li>
+        <li class="nav-item" data-page="customers">
+          <span class="nav-icon">👥</span>
+          <span class="nav-label">العملاء</span>
+        </li>
+        <li class="nav-item" data-page="products" data-role="owner">
+          <span class="nav-icon">👕</span>
+          <span class="nav-label">المنتجات</span>
+        </li>
+        <li class="nav-item" data-page="stock" data-role="owner">
+          <span class="nav-icon">📦</span>
+          <span class="nav-label">المخزون</span>
+        </li>
+        <li class="nav-item" data-page="returns">
+          <span class="nav-icon">↩️</span>
+          <span class="nav-label">المرتجعات</span>
+        </li>
+        <li class="nav-item" data-page="shifts">
+          <span class="nav-icon">💰</span>
+          <span class="nav-label">الخزنة</span>
+        </li>
+        <li class="nav-item" data-page="expenses" data-role="owner">
+          <span class="nav-icon">💸</span>
+          <span class="nav-label">المصروفات</span>
+        </li>
+        <li class="nav-item" data-page="reports" data-role="owner">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">التقارير</span>
+        </li>
+        <li class="nav-item" data-page="devices" data-role="owner">
+          <span class="nav-icon">🖨️</span>
+          <span class="nav-label">الأجهزة</span>
+        </li>
+        <li class="nav-item" data-page="settings" data-role="owner">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">الإعدادات</span>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button id="btn-logout" class="btn-logout">
+          <span>🚪</span> تسجيل الخروج
+        </button>
+      </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main id="main-content" class="main-content">
+      <!-- تُحمَّل الصفحات هنا ديناميكياً -->
+    </main>
+
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- PIN Dialog -->
+  <div id="pin-dialog" class="modal-overlay" style="display:none">
+    <div class="modal-box pin-modal">
+      <h3>🔐 موافقة المالك مطلوبة</h3>
+      <p id="pin-reason" class="pin-reason"></p>
+      <div class="pin-input-group">
+        <label>PIN المالك</label>
+        <input type="password" id="pin-input" maxlength="4" inputmode="numeric"
+               pattern="[0-9]*" placeholder="••••" autocomplete="off" />
+      </div>
+      <div class="modal-actions">
+        <button id="pin-confirm" class="btn btn-primary">تأكيد</button>
+        <button id="pin-cancel" class="btn btn-ghost">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Dialog -->
+  <div id="confirm-dialog" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <h3 id="confirm-title">تأكيد العملية</h3>
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button id="confirm-ok" class="btn btn-danger">تأكيد</button>
+        <button id="confirm-cancel" class="btn btn-ghost">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
